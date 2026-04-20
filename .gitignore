@@ -1,0 +1,5 @@
+neonhub.db
+server_err.txt
+temp_shared/
+backend/.venv/
+backend/__pycache__/

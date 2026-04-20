@@ -1,0 +1,98 @@
+"use client";
+
+import { type FormEvent, useState } from "react";
+import { useToolStatus } from "@/hooks/useToolStatus";
+import AudioExtractorCard from "@/components/tools/AudioExtractorCard";
+import TaskOverlay from "@/components/TaskOverlay";
+
+export default function AudioExtractorPage() {
+  const {
+    status,
+    adViews,
+    setAdViews,
+    setStatus,
+    apiBaseUrl,
+    loadingStatus,
+  } = useToolStatus();
+  
+  const [working, setWorking] = useState(false);
+  const [taskId, setTaskId] = useState<string | null>(null);
+
+  const THRESHOLD = 4;
+
+  const downloadResult = async (response: Response, fallbackFileName: string) => {
+    if (!response.ok) throw new Error(`Request failed: ${response.status}`);
+    const blob = await response.blob();
+    const url = URL.createObjectURL(blob);
+    const anchor = document.createElement("a");
+    anchor.href = url;
+    anchor.download = fallbackFileName;
+    document.body.appendChild(anchor);
+    anchor.click();
+    anchor.remove();
+    URL.revokeObjectURL(url);
+  };
+
+  const handleAudioExtract = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const formData = new FormData(event.currentTarget);
+    setWorking(true);
+    try {
+      const response = await fetch(`${apiBaseUrl}/tools/social-media/audio-extract`, {
+        method: "POST",
+        body: formData,
+        credentials: "include",
+      });
+      if (!response.ok) throw new Error("Request failed");
+      const data = await response.json();
+      setTaskId(data.task_id);
+    } catch (error) {
+      console.error(error);
+      alert("Audio extraction failed.");
+    } finally {
+      setWorking(false);
+    }
+  };
+
+  return (
+    <div className="flex flex-col items-center">
+      <div className="w-full max-w-2xl">
+        <div className="mb-8 text-center sm:text-left">
+          <p className="text-xs font-bold uppercase tracking-widest text-neon-cyan animate-neon-pulse mb-2">
+            Social Media Audio Tool
+          </p>
+          <h2 className="text-4xl font-black text-white sm:text-5xl">
+            Audio Extractor
+          </h2>
+          <p className="mt-4 text-zinc-400 text-lg max-w-xl">
+            Instantly strip audio tracks from any social video. High-fidelity MP3 extraction in seconds.
+          </p>
+        </div>
+
+        <div className="glass p-1 rounded-3xl border-white/5 shadow-2xl relative">
+          <div className="absolute inset-0 rounded-3xl border border-neon-cyan/20 pointer-events-none" />
+          
+          <div className="bg-zinc-900/50 rounded-[22px] overflow-hidden">
+            <div className="p-8">
+              {loadingStatus ? (
+                <div className="h-64 flex items-center justify-center text-zinc-500 font-mono">
+                  DEMUXING_MEDIA_STREAMS...
+                </div>
+              ) : (
+                <AudioExtractorCard
+                  onSubmit={handleAudioExtract}
+                  disabled={working}
+                  isWorking={working}
+                />
+              )}
+            </div>
+
+
+          </div>
+        </div>
+      </div>
+
+
+    </div>
+  );
+}

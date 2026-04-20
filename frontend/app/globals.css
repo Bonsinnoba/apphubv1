@@ -1,0 +1,158 @@
+@import "tailwindcss";
+
+:root {
+  --background: #09090b; /* Deep Zinc 950 */
+  --foreground: #fafafa;
+  
+  /* Dynamic Neon Accent (Default: Cyan) */
+  --neon-accent: #5ef1ff;
+  --neon-accent-shadow: rgba(94, 241, 255, 0.4);
+  
+  /* Neon Palette Reference */
+  --neon-purple: #bf5af2;
+  --neon-blue: #0a84ff;
+  --neon-pink: #ff375f;
+  --neon-cyan: #5ef1ff;
+  --neon-emerald: #30d158;
+  --neon-amber: #ff9f0a;
+  
+  /* Glassmorphism */
+  --glass-bg: rgba(255, 255, 255, 0.03);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --glass-blur: blur(12px);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-neon-accent: var(--neon-accent);
+  
+  /* Additional Neon Colors */
+  --color-neon-purple: var(--neon-purple);
+  --color-neon-blue: var(--neon-blue);
+  --color-neon-pink: var(--neon-pink);
+  --color-neon-cyan: var(--neon-cyan);
+  --color-neon-emerald: var(--neon-emerald);
+  --color-neon-amber: var(--neon-amber);
+  
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  
+  /* Precision Neon Shadows */
+  --shadow-neon-accent: 0 0 20px var(--neon-accent-shadow);
+  --shadow-neon-purple: 0 0 20px rgba(191, 90, 242, 0.4);
+  --shadow-neon-cyan: 0 0 20px rgba(94, 241, 255, 0.4);
+  --shadow-neon-emerald: 0 0 20px rgba(48, 209, 88, 0.4);
+  --shadow-neon-amber: 0 0 20px rgba(255, 159, 10, 0.4);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Glassmorphism Utility */
+.glass {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.01));
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.8);
+}
+
+.glass-hover:hover {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.02));
+  border-color: rgba(255, 255, 255, 0.15);
+  box-shadow: 0 12px 48px 0 rgba(0, 0, 0, 0.9);
+}
+
+/* High-Intensity Glow Utilities */
+.glow-cyan {
+  filter: drop-shadow(0 0 8px var(--neon-cyan));
+}
+.glow-purple {
+  filter: drop-shadow(0 0 8px var(--neon-purple));
+}
+.glow-emerald {
+  filter: drop-shadow(0 0 8px var(--neon-emerald));
+}
+.glow-amber {
+  filter: drop-shadow(0 0 8px var(--neon-amber));
+}
+
+.text-glow {
+  text-shadow: 0 0 10px currentColor;
+}
+
+/* Neon Glow Animations */
+@keyframes neon-pulse {
+  0%, 100% { opacity: 1; filter: drop-shadow(0 0 5px var(--neon-purple)); }
+  50% { opacity: 0.8; filter: drop-shadow(0 0 15px var(--neon-purple)); }
+}
+
+.animate-neon-pulse {
+  animation: neon-pulse 3s infinite ease-in-out;
+}
+
+/* Global Form Elements Overhaul */
+input[type="text"],
+input[type="number"],
+input[type="url"],
+select {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #fff;
+  border-radius: 0.75rem;
+  padding: 0.625rem 1rem;
+  font-size: 0.875rem;
+  transition: all 0.2s;
+  outline: none;
+}
+
+input:focus,
+select:focus {
+  border-color: var(--neon-cyan);
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 0 10px rgba(94, 241, 255, 0.2);
+}
+
+input[type="file"]::file-selector-button {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  border: none;
+  border-radius: 0.5rem;
+  padding: 0.5rem 1rem;
+  margin-right: 1rem;
+  font-weight: 700;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+input[type="file"]::file-selector-button:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+button[type="submit"] {
+  background: #fff;
+  color: #000;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.025em;
+  transition: all 0.3s;
+}
+
+button[type="submit"]:hover:not(:disabled) {
+  transform: scale(1.02);
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+}
+
+button[type="submit"]:disabled {
+  background: #27272a;
+  color: #52525b;
+  cursor: not-allowed;
+}
